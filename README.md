@@ -2,8 +2,6 @@
 
 A local-first macOS utility that transcribes voice-memo brainstorms and writes structured markdown summaries. Everything runs on-device on Apple Silicon — no cloud, no accounts, no recurring cost.
 
-(Internal repo + Python package + CLI command stay as `brainstorm`. The user-facing app is **Transcription Baby**.)
-
 ## What it does
 
 1. Record a voice-memo brainstorm on your phone.
@@ -11,7 +9,7 @@ A local-first macOS utility that transcribes voice-memo brainstorms and writes s
 3. Open **Transcription Baby** from the menu bar (or Spotlight) and click **Process Unprocessed**.
 4. Walk away. ~25 min later, a notification fires. The transcript and summary land in `~/Documents/Transcription Baby/`, and the audio moves to `audio-archive/` inside it, all sharing an AI-generated kebab-case slug.
 
-A 60-minute recording takes ~25–35 minutes to process on an M3 MacBook with 16 GB RAM (Phase 0 measurement; will tighten in later phases).
+A 60-minute recording takes ~25–35 minutes to process on an M3 MacBook with 16 GB RAM.
 
 ## Status
 
