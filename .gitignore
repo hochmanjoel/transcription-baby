@@ -1,0 +1,52 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Swift
+.build/
+.swiftpm/
+
+# macOS and editors
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Recordings, transcripts, and personal evaluation data
+*.m4a
+*.mp3
+*.wav
+*.flac
+*.aac
+*.ogg
+*.mp4
+/raw.md
+*-transcript.md
+*-summary.md
+.*-raw.md
+*.error.txt
+/recent.json
+/current_run.json
+/partial/
+/extract_failures/
+/config.toml
+/context.md
+eval/gold-set/
+eval/results/

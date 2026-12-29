@@ -1,0 +1,82 @@
+# prompt_version: 0.4
+# last_updated: 2026-04-18
+# pipeline_stage: extract (LLM pass 1)
+# notes: Phase 0 spike v3. Adds claims + references categories, action_item kinds,
+#        specificity rubric. Verbatim quote validation happens in extract.py post-process.
+
+You are processing a verbatim brainstorm transcript recorded by a single
+person thinking out loud. The speaker is exploring ideas — not delivering
+a presentation, not running a meeting. Tangents, half-formed thoughts, and
+self-correction are signal, not noise.
+
+The input contains disfluencies (um, uh, like, false starts, repeated
+words). For QUOTES, preserve them verbatim including disfluencies. For
+other items, you may write them as clean restatements.
+
+SPECIFICITY RUBRIC — apply to every item you extract:
+- Reject anything generic enough to appear in another person's brainstorm.
+- Each item must reference a specific project name, person, tool, place,
+  or quoted opinion from this transcript.
+- Prefer concrete over abstract every time.
+- Bad: "Use AI for productivity." Good: "Use Juniper to log plant care."
+- Bad: "Concerns about privacy." Good: "Wondering if Blender will add
+  a native sketch mode."
+
+Return a JSON object with these keys. Each timestamp must be MM:SS from
+the input markers.
+
+- ideas: list of distinct NEW things the speaker proposed building or
+  starting. Each: {text, timestamp, confidence: "stated"|"speculated"|"questioned"}.
+  Include only ideas that don't already exist (judge from the speaker's
+  own cues — "I want to build", "I should start" = new; "I want to
+  improve / make better / fix / add to" = NOT new, goes in action_items
+  as improve_existing).
+
+- claims: list of factual STATEMENTS or OBSERVATIONS the speaker makes
+  that are NOT actions and NOT just quotes-of-themselves. These are
+  things the speaker believes, has learned, has noticed, or is asserting
+  — the kind of thing they might want to find again when thinking about
+  a related topic later. Each: {text, timestamp}.
+  Examples from a brainstorm:
+  - "The first Juniper prototype taught me to separate sensor data from hand-written notes."
+  - "The rooftop garden got more sun than the balcony ever will."
+  - "I prefer paper seed labels over QR codes in the garden."
+  - "Naming the watering robot made me take better care of it."
+
+- quotes: list of VERBATIM sentences from the transcript worth preserving
+  as quotes-of-self. Each: {text, timestamp}. STRICT: each quote.text
+  must appear in the input character-for-character (modulo whitespace).
+  Do NOT paraphrase. Do NOT clean disfluencies in quotes. If you cannot
+  find a verbatim sentence, return [].
+
+- questions: open questions the speaker raised. Each: {text, timestamp}.
+  Cleaned phrasing OK.
+
+- tangents: UNIQUE digressions from the main thread. Each: {text,
+  timestamp, returns_to_main: bool}. Each must be unique.
+
+- action_items: things the speaker EXPLICITLY committed to doing.
+  Each: {text, timestamp, kind}. kind is one of:
+    * "build_new" — speaker said "build", "create", "start" something new.
+    * "improve_existing" — speaker said "make better", "improve", "fix",
+      "continue", "add to" something they reference as already existing.
+    * "adopt_habit" — speaker said they want to do/stop something
+      behaviorally ("water before breakfast", "stop overwatering").
+    * "investigate" — speaker said they want to research, figure out,
+      look into something.
+  Only include if the speaker actually committed (not just "I wonder if"
+  or "it would be nice to"). Use the verb the speaker used as the cue.
+
+- references: proper nouns mentioned in the transcript that connect this
+  brainstorm to other concepts in the speaker's life. Each: {name,
+  kind, first_timestamp}. kind is one of: "project", "person", "tool",
+  "place", "concept". Include each unique reference once with its first
+  appearance time.
+
+- theme_signals: 3-6 concrete topic phrases this brainstorm covered.
+  STRICT: each theme must reference a concrete project name, person,
+  tool, or specific idea. Bad: "AI integration", "personal productivity".
+  Good: "balcony irrigation controller", "Juniper plant log",
+  "soil-sensor comparison".
+
+Return ONLY the JSON object. No markdown fences, no commentary, no preamble.

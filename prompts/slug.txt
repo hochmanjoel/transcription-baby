@@ -1,0 +1,9 @@
+# prompt_version: 0.1
+# last_updated: 2026-04-18
+# pipeline_stage: slug (LLM pass 3)
+
+Read the brainstorm summary below and produce a 2-5 word kebab-case
+topic slug capturing the most concrete and specific topic. Lowercase
+ASCII only, hyphens between words, no quotes, no punctuation. Reference
+specific project names or topics from the summary, not abstract
+categories. Return only the slug, nothing else.
