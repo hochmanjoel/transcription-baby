@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/banner.jpg" width="75%" alt="Transcription Baby: a cartoon baby in red headphones writes on a long scroll while a phone plays a recording">
+</p>
+
 # Transcription Baby
 
 A local-first macOS utility that transcribes voice-memo brainstorms and writes structured markdown summaries. Everything runs on-device on Apple Silicon — no cloud, no accounts, no recurring cost.
